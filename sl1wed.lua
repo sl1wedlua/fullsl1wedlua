@@ -1,42 +1,41 @@
-local key = (getgenv and getgenv().script_key) or nil
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
 
+local key = (getgenv and getgenv().script_key) or nil
 if not key then
-    return warn("No key provided!")
+    LocalPlayer:Kick("Buy The Lua First To Use It :<")
+    return
 end
 
--- 📥 pobierz keys (REPO 1)
+-- KEYS
 local rawKeys = game:HttpGet("https://raw.githubusercontent.com/sl1wedlua/keyslua/main/keys.lua")
-
--- debug (usuń później)
-print("RAW KEYS:", rawKeys)
-
--- 🧠 load keys
 local func = loadstring(rawKeys)
+
 if not func then
-    return warn("Keys loadstring error!")
+    LocalPlayer:Kick("Buy The Lua First To Use It :<")
+    return
 end
 
 local keys = func()
 if type(keys) ~= "table" then
-    return warn("Invalid key data!")
+    LocalPlayer:Kick("Buy The Lua First To Use It :<")
+    return
 end
 
--- ✅ sprawdzenie key
 if not keys[key] then
-    return warn("Invalid key!")
+    LocalPlayer:Kick("Buy The Lua First To Use It :<")
+    return
 end
 
 print("KEY OK ✅")
 
--- 🚀 pobierz script (REPO 2)
-local rawScript = game:HttpGet("https://raw.githubusercontent.com/sl1wedlua/luaonly/main/sl1wed.lua")
-
--- debug
-print("SCRIPT LOADED")
-
+-- SCRIPT
+local rawScript = game:HttpGet("https://raw.githubusercontent.com/sl1wedlua/fullsl1wedlua/main/sl1wed.lua")
 local scriptFunc = loadstring(rawScript)
+
 if not scriptFunc then
-    return warn("Script load error!")
+    LocalPlayer:Kick("Script error. Rejoin.")
+    return
 end
 
 scriptFunc()
